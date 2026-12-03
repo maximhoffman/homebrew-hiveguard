@@ -8,8 +8,8 @@
 class Hiveguard < Formula
   desc "Supply-chain safety for local dev on macOS — OSV scans + install-time gating"
   homepage "https://github.com/maximhoffman/hiveguard"
-  url "https://github.com/maximhoffman/hiveguard/archive/refs/tags/v1.9.1.tar.gz"
-  sha256 "d6a5383ea2dffdcfacebcd515e1c47c0b05d13863c5ea6db81e0bfbec8da7e6a"
+  url "https://github.com/maximhoffman/hiveguard/archive/refs/tags/v1.10.0.tar.gz"
+  sha256 "f4fca57318a865a30a3f1546e480b215e45d36d94640d62462583faa79cebd8c"
   license "MIT"
 
   depends_on "jq"

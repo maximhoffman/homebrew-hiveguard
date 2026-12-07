@@ -8,8 +8,8 @@
 class Hiveguard < Formula
   desc "Supply-chain safety for local dev on macOS — OSV scans + install-time gating"
   homepage "https://github.com/maximhoffman/hiveguard"
-  url "https://github.com/maximhoffman/hiveguard/archive/refs/tags/v1.11.0.tar.gz"
-  sha256 "346b3f6755a5b887a816b8dd9936a6286deeb9b878d10c4906616d9b3b142a2c"
+  url "https://github.com/maximhoffman/hiveguard/archive/refs/tags/v1.12.0.tar.gz"
+  sha256 "d232980d215725ef742b15c5f5e361cb76ca50065fa0b0ad679d9240116c3dc8"
   license "MIT"
 
   depends_on "jq"
@@ -20,7 +20,7 @@ class Hiveguard < Formula
     # Ship the whole toolkit into libexec, preserving the bin/ layout the
     # dispatcher expects (it resolves siblings by path and its repo root as
     # the parent of its own directory).
-    libexec.install "bin", "launchd", "README.md", "LICENSE"
+    libexec.install "bin", "share", "launchd", "README.md", "LICENSE"
 
     # Install-method marker + version, read by `hiveguard version`, doctor, and
     # the brew-aware `hiveguard update`.
@@ -58,9 +58,12 @@ class Hiveguard < Formula
         brew install gh                 # richer `hiveguard brew` changelogs
         brew install terminal-notifier  # desktop alerts on findings
 
-      Install-time gating (bumblebee) is a separate upstream tool. To enable the
-      shell guard, add to ~/.zshrc:
-        source "#{opt_libexec}/bin/bumblebee-guard.sh"
+      The shell guard checks npm, pnpm, yarn, bun, pip, go and cargo installs
+      typed in the terminal against hiveguard's list of compromised packages
+      (~/.hiveguard/compromised; fill it with: hiveguard list update). To
+      enable it, add to ~/.zshrc:
+        source "#{opt_libexec}/bin/hiveguard-guard.sh"
+      An existing line that sources bumblebee-guard.sh keeps working.
 
       Want a terminal reminder when you cd into a project hiveguard flagged?
       Add the line `hiveguard mark hook` prints to ~/.zshrc the same way.
